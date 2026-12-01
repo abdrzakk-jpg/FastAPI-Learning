@@ -52,7 +52,7 @@ app.add_middleware(
 
 @app.get("/") # "/" => path, .get => method
 def root():
-    return {"msg":"hello api !!!"}
+    return {"msg":"API Alive"}
 
 #* add routers
 app.include_router(posts.router)

@@ -7,6 +7,9 @@ services:
       # <host_port>:<container_port>
       - "8000:8000"
 
+    volumes:
+      - ./:/usr/src/fastapi_course_app # to sync only the changed files on next `up` 
+
     depends_on: #* this line insure that the `postgres` service (wich is the database) is ready
       - postgres
 
