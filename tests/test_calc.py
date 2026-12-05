@@ -5,7 +5,7 @@ import pytest
 from app.calc import add, BankAccount
 
 
-# 
+## Parametrize
 @pytest.mark.parametrize("a, b, expected",[ 
                          (1, 2, 3),# a=1, b=2, expected=3
                          (2, 5, 7),
@@ -16,24 +16,31 @@ from app.calc import add, BankAccount
 # the `pytest` by default pass the `a,b,expected` to the `test_add()`
 def test_add(a,b, expected):
     assert add(a,b) == expected
+
+
+## Fixture's:
+@pytest.fixture
+def empty_bank_account(): # create an instance of `BankAccount()` with balance=0
+    return BankAccount(0)
+
+@pytest.fixture
+def bank_account(): # create an instance of `BankAccount()` with balance=100
+    return BankAccount(100)
+
     
     
     
-def test_create_bank_account_with_starting_balance():
-    bank_account = BankAccount(100)
+def test_create_bank_account_with_starting_balance(bank_account): ## the param `create_.._amount` will pass by pytest
     assert bank_account.balance == 100
     
-def test_a_deposit_from_a_ban_account():
-    bank_account = BankAccount(0)
-    bank_account.deposit(100) # apply a deposit
-    assert bank_account.balance == 100
+def test_a_deposit_from_a_bank_account(empty_bank_account): ##
+    empty_bank_account.deposit(100) # apply a deposit
+    assert empty_bank_account.balance == 100
     
-def test_a_withdraw_from_a_ban_account():
-    bank_account = BankAccount(100)
+def test_a_withdraw_from_a_ban_account(bank_account):
     bank_account.withdraw(100) # apply the withdraw
     assert bank_account.balance == 0
     
-def test_calc_intrests_from_a_ban_account():
-    bank_account = BankAccount(100)
+def test_calc_intrests_from_a_ban_account(bank_account):
     bank_account.calc_intrests()
     assert bank_account.balance == 110
