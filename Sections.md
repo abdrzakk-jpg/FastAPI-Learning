@@ -158,11 +158,11 @@
 
 ### Section 15: Docker
 131. Dockerfile 13:26:09 ✅
-132. Docker Compose 13:38:39
-133. Postgres Container 13:48:34
-134. Bind Mounts 13:56:22
-135. Dockerhub 14:03:39
-136. Production vs Development 14:08:08
+132. Docker Compose 13:38:39 ✅
+133. Postgres Container 13:48:34 ✅
+134. Bind Mounts 13:56:22 ✅
+135. Dockerhub 14:03:39 ✅
+136. Production vs Development 14:08:08 ✅
 
 ### Section 16: Testing
 137. Testing Intro 14:14:51
