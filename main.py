@@ -19,8 +19,8 @@ if settings.ENVIRONMENT == "production":
 
 
 app = FastAPI(
-    docs_url="/docs" if settings.ENVIRONMENT == "development" else None,
-    redoc_url="/redoc" if settings.ENVIRONMENT == "development" else None,
+    docs_url="/docs" if settings.ENVIRONMENT != "development" else None,
+    redoc_url="/redoc" if settings.ENVIRONMENT != "development" else None,
 )
 
 

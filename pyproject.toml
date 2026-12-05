@@ -3,6 +3,9 @@ name = "backend"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
+authors = [
+    { name = "abdrzakk-jpg", email = "abdrzakk.dz@gmail.com" }
+]
 requires-python = ">=3.14"
 dependencies = [
     "alembic==1.19.1",
@@ -21,9 +24,9 @@ dependencies = [
     "ecdsa==0.19.2",
     "email-validator==2.3.0",
     "faker==40.37.0",
+    "fastapi==0.138.2",
     "fastapi-cli==0.0.27",
     "fastapi-cloud-cli==0.21.0",
-    "fastapi[standard]==0.138.2",
     "fastar==0.11.0",
     "greenlet==3.5.3",
     "gunicorn==27.0.0",
@@ -37,9 +40,9 @@ dependencies = [
     "markdown-it-py==4.2.0",
     "markupsafe==3.0.3",
     "mdurl==0.1.2",
-    "passlib[argon2]==1.7.4",
+    "passlib==1.7.4",
     "phonenumbers==9.0.39",
-    "psycopg2-binary>=2.9.13",
+    "psycopg2-binary==2.9.13",
     "pyasn1==0.6.3",
     "pycparser==3.0",
     "pydantic==2.13.4",
@@ -48,7 +51,7 @@ dependencies = [
     "pydantic-settings==2.14.2",
     "pygments==2.20.0",
     "python-dotenv==1.2.2",
-    "python-jose[cryptography]==3.5.0",
+    "python-jose==3.5.0",
     "python-multipart==0.0.32",
     "pyyaml==6.0.3",
     "rich==15.0.0",
@@ -71,9 +74,9 @@ dependencies = [
     "websockets==16.0",
 ]
 
-[tool.pyrefly]
-project-includes = [
-    "**/*.py*",
-    "**/*.ipynb",
-]
- 
+[project.scripts]
+backend = "backend:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,33 @@
+services:
+    api:
+        build: .
+        env_file:
+            - .env
+
+        depends_on:
+            - postgres
+        ports:
+            - "8000:8000"
+
+        volumes:
+            - ./:/usr/src/fastapi_course_app
+            # Prevent your local .venv from overwriting the container's .venv
+            - /usr/src/fastapi_course_app/.venv
+
+        # use Gunicorn Worker with type ASGI, and force poll engine
+        command: uv run gunicorn main:app -k asgi -w 2 --bind 0.0.0.0:8000 --reload --reload-engine poll
+
+
+    postgres:
+        image: postgres:18-alpine
+
+        env_file: # load env-vars from .env
+            - .env
+
+        ports: # decide connection ports between app & postgresql
+            - "5432:5432"
+        volumes:
+            - pgdata:/var/lib/postgresql
+
+volumes:
+    pgdata:

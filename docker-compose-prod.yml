@@ -1,0 +1,39 @@
+services:
+    api:
+        ## NO BUILD IS NEEDE, just pull image to DockerHub repo
+        iamge: abdrzakk/fastapi_course
+        depends_on:
+            - postgres
+
+        ## or
+        environment:
+          - DB_USERNAME=${DATABASE_USERNAME}
+          - DB_PASSWORD=${DATABASE_PASSWORD}
+          - DB_HOSTNAME=${DATABASE_HOSTNAME}
+          - DB_PORT=5432
+          - DB_NAME=${DATABASE_NAME}
+          - ENVIRONMENT=production
+
+        ##=> no sync needed(between local & container) in production 
+
+
+        ports:
+          - 80:8000
+
+    postgres:
+        image: postgres:18-alpine
+        environment:
+            POSTGRES_USER: ${DATABASE_USERNAME}
+            POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+            POSTGRES_DB: ${DATABASE_NAME}
+
+
+        ports: # decide connection ports between app & postgresql
+            - "5432:5432"
+
+
+        volumes:
+            - pgdata:/var/lib/postgresql
+
+volumes:
+    pgdata:
