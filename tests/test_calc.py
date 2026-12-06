@@ -44,3 +44,24 @@ def test_a_withdraw_from_a_ban_account(bank_account):
 def test_calc_intrests_from_a_ban_account(bank_account):
     bank_account.calc_intrests()
     assert bank_account.balance == 110
+    
+    
+    
+    
+## Fixture + Parametrize
+
+
+@pytest.mark.parametrize("deposited, withdrew, expected",[ 
+                         (100, 50, 50),# deposited=1, withdrew=2, expected=3
+                         (1000, 500, 500),
+                         (102, 30, 72),
+                         (10, 3, 7),
+])
+
+
+def test_transaction(empty_bank_account, deposited, withdrew, expected):
+    empty_bank_account.deposit(deposited)
+    empty_bank_account.withdraw(withdrew)
+    
+    assert empty_bank_account.balance == expected
+    
