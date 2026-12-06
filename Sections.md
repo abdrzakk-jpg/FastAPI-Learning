@@ -165,19 +165,19 @@
 136. Production vs Development 14:08:08 ✅
 
 ### Section 16: Testing
-137. Testing Intro 14:14:51
-138. Writing your first test 14:17:19
-139. The -s & -v flags 14:30:22
-140. Testing more functions 14:31:44
-141. Parametrize 14:35:29
-142. Testing Classes 14:40:21
-143. Fixtures 14:48:37
-144. Combining Fixtures + Parametrize 14:55:40
-145. Testing Exceptions 14:59:13
+137. Testing Intro 14:14:51 ✅
+138. Writing your first test 14:17:19 ✅
+139. The -s & -v flags 14:30:22 ✅
+140. Testing more functions 14:31:44 ✅
+141. Parametrize 14:35:29 ✅
+142. Testing Classes 14:40:21 ✅
+143. Fixtures 14:48:37 ✅
+144. Combining Fixtures + Parametrize 14:55:40 ✅
+145. Testing Exceptions 14:59:13 ✅
 146. FastAPI TestClient 15:06:07
 147. Pytest flags 15:14:26
 148. Test create user 15:17:31
-	149. Setup testing database 15:25:23
+149. Setup testing database 15:25:23
 150. Create & destroy database after each test 15:36:47
 151. More Fixtures to handle database interaction 15:44:18
 152. Trailing slashes in path 15:50:35
