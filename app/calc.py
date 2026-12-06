@@ -18,6 +18,8 @@ class BankAccount:
         self.balance += amount
         
     def withdraw(self, amount: int):
+        if amount > self.balance: # raise exception here
+            raise Exception("Insuffecient Funds In Accuont !")
         self.balance -= amount
         
     def calc_intrests(self, ):

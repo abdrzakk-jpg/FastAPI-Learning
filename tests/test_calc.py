@@ -65,3 +65,19 @@ def test_transaction(empty_bank_account, deposited, withdrew, expected):
     
     assert empty_bank_account.balance == expected
     
+    
+
+
+## Fixture + Parametrize + RAISES
+@pytest.mark.parametrize("deposited, withdrew, expected",[ 
+                         (100, 150, -50),# deposited=1, withdrew=2, expected=3
+                         (1000, 3500, -2500),
+                         (102, 1230, -1128),
+                         (100 , 500, -400),
+])
+def test_insuffecient_transaction(empty_bank_account, deposited, withdrew, expected):
+    empty_bank_account.deposit(deposited)
+    
+    with pytest.raises(expected_exception=Exception):
+        empty_bank_account.withdraw(withdrew) # the line must threw the Exception
+        
